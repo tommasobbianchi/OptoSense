@@ -27,13 +27,20 @@ Status (2026-12-13): working on the bench and mounted on the SV08 near the split
 There is one cartridge on purpose. Earlier ones (v8 funnel, v9, v10, v11 and the
 v12 0.3 slit) are not in this repository.
 
-## Parts
+## Bill of materials
 
-- LM393 slotted optical sensor module, 5 mm fork, pins A0 D0 GND VCC, M3 hole
-- JST-XH 3-pin header (B3B-XH-A); the SV08 cable carries the XHP-3 plug
-- 3 short dupont leads, header to module
-- Clear PTFE tube 4x2 mm
-- 4 x M3 heat-set inserts (pockets 4.2 x 6 mm), 4 x M3x8 socket head screws (DIN 912)
+| Qty | Part | Notes |
+|---|---|---|
+| 1 | LM393 slotted optical sensor module | "MH-Sensor-Series", 5 mm fork, right-angle 4-pin header (A0 D0 GND VCC), M3 hole, board about 31 x 14 mm |
+| 1 | JST-XH 3-pin header, straight (B3B-XH-A) | 2.5 mm pitch. Measured body 10.1 x 6.23 mm: the cradle is cut for it |
+| 3 | Dupont leads, female on one end | 2.54 mm. Female end on the module pins, other end stripped and soldered to the JST header. Keep them short and straight |
+| 4 | M3 heat-set inserts | Pockets are 4.2 mm wide and 6 mm deep: insert length 6 mm or less |
+| 4 | M3x8 socket head cap screws (DIN 912) | Head recess in the lid 6.2 x 3.2 mm |
+| 1 | Clear PTFE tube 4x2 mm | One piece through case and cartridge |
+| - | Printed parts | Case, lid, cartridge, two logo inlays (see Files) |
+| - | Black heat-shrink sleeving, optional | For the tube ends outside the case |
+
+The cable to the printer is the stock SV08 filament sensor cable (XHP-3 plug).
 
 ## Printing
 
@@ -48,8 +55,7 @@ v12 0.3 slit) are not in this repository.
 ## Assembly
 
 1. Press the four M3 inserts into the case.
-2. Solder or plug three leads between the module and the JST header:
-   `VCC` to V, `GND` to G, `D0` to S. `A0` stays unconnected.
+2. Wire the module to the JST header as in the Wiring guide.
 3. Seat the module in the case: the pin goes through the PCB hole and the fork
    rests on its supports.
 4. Drop the cartridge into the fork from the lid side. The two notches identify
@@ -60,14 +66,42 @@ v12 0.3 slit) are not in this repository.
 8. Cover the tube ends outside the case with black sleeving if ambient light
    reaches the sensor: clear PTFE acts as a light guide.
 
-## Wiring on the SV08
+## Wiring guide
 
-- Port: stock filament sensor connector on the mainboard, JST-XH 3-pin, signal on `PE9`.
-- Supply measured on the port with a multimeter: **3.3 V**. The module runs on it and
-  `D0` stays at 3.3 V logic. No series resistor.
-- Pin order from the project notes: 1 = V, 2 = GND, 3 = signal. It was not checked
-  against a Sovol document: verify with a multimeter before connecting.
-- `D0` goes high when the beam is blocked, that is with filament present.
+The module has four pins, the printer port has three. `A0` is not used.
+
+| LM393 module pin | JST-XH pin | SV08 port | Function |
+|---|---|---|---|
+| `VCC` | 1 | V | Supply, 3.3 V measured on the port |
+| `GND` | 2 | G | Ground |
+| `D0` | 3 | S (`PE9`) | Digital output: high with filament present |
+| `A0` | - | - | Leave unconnected |
+
+Pin numbering of the JST: look at the plug on the cable with the latches up and
+the wires towards you. Pin 1 is on the left. Read the pin names on the module
+silkscreen, do not go by wire colour.
+
+Steps:
+
+1. Before soldering, measure the printer port with a multimeter, printer on:
+   find ground (continuity to a known GND), then the pin that reads 3.3 V against
+   it. The remaining pin is the signal. The pin order in the table comes from the
+   project notes and was not checked against a Sovol document.
+2. Cut three dupont leads short: the JST sits in line right behind the module
+   pins, so the wires run straight and never loop inside the case.
+3. Solder the stripped ends to the three JST header pins following the table.
+   The lid has pockets for solder joints protruding up to 2 mm.
+4. Push the female ends on `VCC`, `GND` and `D0` of the module.
+5. Seat module and header in the case (see Assembly), close the lid.
+6. Plug the SV08 sensor cable into the JST. With the printer on, run
+   `QUERY_FILAMENT_SENSOR SENSOR=filament_sensor` with the tube empty and with
+   filament inside: the state must change.
+
+Notes:
+
+- The module also accepts 5 V, but then `D0` swings to 5 V on a 3.3 V MCU pin.
+  On this printer the port supplies 3.3 V, so no series resistor is needed.
+- If the state reads inverted, use `!PE9` in Klipper instead of rewiring.
 
 ## Klipper
 
