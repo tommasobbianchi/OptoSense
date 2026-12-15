@@ -21,7 +21,7 @@ Status (2026-12-13): working on the bench and mounted on the SV08 near the split
 | `cad/lid_v7g_logo_fill.stl` | 0.4 mm logo inlay for the lid, second colour | same origin as the lid |
 | `cad/cartridge_v12_slit0.2_standing.stl` | Cartridge v12, slit 0.2 (two notches) | as exported: standing, tall rear end on the bed |
 | `cad/cartridge_v12_slit0.2.step` | Same cartridge, B-rep, case coordinates | - |
-| `cad/reference/Sensor_RPM_LM393.stp` | Third-party model of the sensor module, reference only | - |
+| `cad/reference/lm393.step` | Third-party model of the sensor module, reference only | - |
 | `scripts/cartridge_v12.py` | Parametric generator of the cartridge (OCP) | - |
 
 There is one cartridge on purpose. Earlier ones (v8 funnel, v9, v10, v11 and the
