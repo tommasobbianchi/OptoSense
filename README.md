@@ -1,8 +1,9 @@
 # OptoSens
 
-Contactless filament presence sensor for the Sovol SV08 (Klipper), built around a
-generic LM393 slotted optical module ("MH-Sensor-Series", 5 mm fork). It plugs into
-the stock filament-sensor port (JST-XH 3-pin, `PE9`).
+Contactless filament presence sensor for any FDM printer
+, built around a generic LM393 slotted optical module ("MH-Sensor-Series", 5 mm fork). It plugs into
+the stock filament-sensor port (JST-XH 3-pin, `PE9`). tested extensively on Klipper on ir3v2 and sv08
+
 
 The filament runs inside a continuous clear PTFE 4x2 tube. A printed **cartridge**
 sits in the fork and lets the IR beam through a 0.2 mm slit placed 0.4 mm above the
